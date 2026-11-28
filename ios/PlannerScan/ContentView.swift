@@ -116,10 +116,31 @@ struct ContentView: View {
         }
     }
 
+    /// Debug builds launched with `-sampleScan` skip the API and use a canned page,
+    /// so review, duplicate detection and saving can be exercised without a key.
+    private static let sampleResult: ExtractionResult? = {
+        #if DEBUG
+        guard ProcessInfo.processInfo.arguments.contains("-sampleScan") else { return nil }
+        let json = """
+        {"month": 10, "year": 2026, "events": [
+          {"day": 3, "title": "Dentist", "start": "14:30", "end": null, "confidence": "high", "raw": "Dentist 2:30"},
+          {"day": 12, "title": "Soccer practice", "start": "17:00", "end": "18:30", "confidence": "high", "raw": "soccer 5-6:30"},
+          {"day": 12, "title": "Mom's birthday", "start": null, "end": null, "confidence": "high", "raw": "Mom's bday"},
+          {"day": 20, "title": "Vet", "start": "15:00", "end": null, "confidence": "low", "raw": "vet at 3?"},
+          {"day": 31, "title": "Out of range", "start": null, "end": null, "confidence": "high", "raw": "x"},
+          {"day": 45, "title": "Bad day number", "start": null, "end": null, "confidence": "high", "raw": "x"}
+        ]}
+        """
+        return try? JSONDecoder().decode(ExtractionResult.self, from: Data(json.utf8))
+        #else
+        return nil
+        #endif
+    }()
+
     private func process(_ images: [UIImage]) async {
         guard !images.isEmpty else { return }
         let key = KeychainStore.get(SettingsView.apiKeyName)
-        guard !key.isEmpty else {
+        guard !key.isEmpty || Self.sampleResult != nil else {
             errorMessage = "Add your Anthropic API key in Settings first."
             return
         }
@@ -132,8 +153,13 @@ struct ContentView: View {
         defer { isWorking = false }
 
         do {
-            let result = try await PlannerReader(apiKey: key, model: model)
-                .read(images: images, month: month, year: year)
+            let result: ExtractionResult
+            if let sample = Self.sampleResult {
+                result = sample
+            } else {
+                result = try await PlannerReader(apiKey: key, model: model)
+                    .read(images: images, month: month, year: year)
+            }
 
             var built = DraftBuilder.make(from: result, month: month, year: year)
             for index in built.indices

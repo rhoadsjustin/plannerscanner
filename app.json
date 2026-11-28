@@ -5,6 +5,11 @@
     "version": "1.0",
     "ios": {
       "bundleIdentifier": "com.rhoadsjustin.PlannerScan"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "cc3226dd-6619-4db8-a277-03615453bd92"
+      }
     }
   }
 }

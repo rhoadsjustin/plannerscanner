@@ -17,7 +17,11 @@ The app is fully native Swift. `package.json`, `app.json`, `eas.json` and `ios/P
 2. `npx eas-cli build --platform ios --profile production`
 3. `npx eas-cli submit --platform ios --profile production --latest`
 
-Build numbers are kept by EAS (`appVersionSource: remote`) and increase on every build.
+Build numbers are kept by EAS (`appVersionSource: remote`) and increase on every build. EAS writes the number into `ios/PlannerScan/Info.plist`, which is why the project uses that plist directly instead of a generated one.
+
+## Trying it without an API key
+
+A Debug build launched with the `-sampleScan` argument skips the API and uses a canned page, so you can exercise review, duplicate detection and saving in the simulator. Release builds ignore it.
 
 ## How it works
 
