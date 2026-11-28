@@ -1,0 +1,6 @@
+{
+  "name": "plannerscan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build wrapper so EAS can build the native PlannerScan iOS app. The app itself has no JavaScript."
+}

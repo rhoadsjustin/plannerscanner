@@ -4,3 +4,5 @@ DerivedData/
 build/
 *.xcuserstate
 .swiftpm/
+Pods/
+node_modules/

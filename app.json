@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Planner Scan",
+    "slug": "plannerscan",
+    "version": "1.0",
+    "ios": {
+      "bundleIdentifier": "com.example.PlannerScan"
+    }
+  }
+}

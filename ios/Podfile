@@ -1,0 +1,5 @@
+# PlannerScan has no CocoaPods dependencies. This file exists only because
+# EAS Build always runs `pod install` in the ios directory. With no targets
+# and target integration off, CocoaPods leaves the Xcode project untouched.
+platform :ios, '17.0'
+install! 'cocoapods', :integrate_targets => false

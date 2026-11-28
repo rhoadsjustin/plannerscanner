@@ -170,6 +170,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlannerScan/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Planner Scan";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Planner Scan adds the entries from your paper planner to your shared calendar and checks for ones already there.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Planner Scan uses the camera to scan your paper planner pages.";
@@ -196,6 +197,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PlannerScan/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Planner Scan";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Planner Scan adds the entries from your paper planner to your shared calendar and checks for ones already there.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Planner Scan uses the camera to scan your paper planner pages.";
