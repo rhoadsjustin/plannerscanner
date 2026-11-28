@@ -5,7 +5,7 @@ Scan a handwritten monthly planner page and add its entries to a shared iCloud c
 ## Setup
 
 1. Open `ios/PlannerScan.xcodeproj` in Xcode 16 or later.
-2. In the target's Signing & Capabilities, pick your team and change the bundle identifier from `com.example.PlannerScan`.
+2. In the target's Signing & Capabilities, pick your team. The bundle identifier is `com.rhoadsjustin.PlannerScan`.
 3. Run on an iPhone (the document scanner needs a real camera; "Choose a photo" works in the simulator).
 4. In the app: gear icon, paste an Anthropic API key. Allow calendar access and pick the shared calendar.
 
@@ -13,10 +13,9 @@ Scan a handwritten monthly planner page and add its entries to a shared iCloud c
 
 The app is fully native Swift. `package.json`, `app.json`, `eas.json` and `ios/Podfile` exist only so EAS Build can build it on Expo's cloud Macs; there is no JavaScript and no pods.
 
-1. Set the real bundle identifier in both `app.json` and the Xcode target.
-2. `npx eas-cli init` once to link an Expo project.
-3. `npx eas-cli build --platform ios --profile production`
-4. `npx eas-cli submit --platform ios --profile production --latest`
+1. `npx eas-cli init` once to link an Expo project.
+2. `npx eas-cli build --platform ios --profile production`
+3. `npx eas-cli submit --platform ios --profile production --latest`
 
 Build numbers are kept by EAS (`appVersionSource: remote`) and increase on every build.
 
